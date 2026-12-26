@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURBO RUN — GBC Mini Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="../index.html">
+        <div class="gbc-logo">GBC</div>
+        <div>
+          <div class="brand-title">GBC MINI ARCADE</div>
+          <div class="brand-sub">Boutique Game Boy Color Cartridge Collection</div>
+        </div>
+      </a>
+      <div class="pill-row">
+        <a class="pill pill-link" href="../index.html">All 6 Games</a>
+        <a class="pill pill-link" href="#buy">Buy Cartridge</a>
+      </div>
+    </header>
+
+    <main id="game-page-root"></main>
+
+    <footer>
+      <div>Built in C with <strong>GBDK-2020</strong> &middot; Emulated via <strong>EmulatorJS</strong>.</div>
+      <div><a href="../index.html">&larr; Back to Catalog</a></div>
+    </footer>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script>window.renderGamePage("turbo-run");</script>
+</body>
+</html>
