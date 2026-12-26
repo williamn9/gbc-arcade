@@ -1,0 +1,10 @@
+*.o
+*.lst
+*.map
+*.noi
+*.ihx
+*.sym
+*.cdb
+*.adb
+*.asm
+.DS_Store

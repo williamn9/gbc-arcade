@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GBC Arcade Player</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b0d14;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #e2e8f0;
+    }
+    #game {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <script>
+    const ALLOWED_ROMS = {
+      "turbo_run.gbc":    "TURBO RUN",
+      "star_blaster.gbc": "STAR BLASTER",
+      "brick_smash.gbc":  "BRICK SMASH",
+      "snake_byte.gbc":   "SNAKE BYTE",
+      "sky_hopper.gbc":   "SKY HOPPER",
+      "meteor_dodge.gbc": "METEOR DODGE"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("rom") || "turbo_run.gbc";
+    const romFile = ALLOWED_ROMS[requested] ? requested : "turbo_run.gbc";
+
+    document.title = ALLOWED_ROMS[romFile] + " — GBC Arcade";
+
+    window.EJS_player = "#game";
+    window.EJS_core = "gb";
+    window.EJS_gameName = ALLOWED_ROMS[romFile];
+    window.EJS_gameUrl = "roms/" + romFile;
+    window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+    window.EJS_color = "#7c3aed";
+    window.EJS_startOnLoaded = true;
+    window.EJS_defaultOptions = {
+      "gambatte_gb_colorization": "auto"
+    };
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
